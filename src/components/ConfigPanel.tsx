@@ -47,6 +47,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = () => {
         type: "string",
         placeholder: "请输入医院名称",
         required: true,
+        default: "",
       },
       department: {
         title: "科室名称",
@@ -66,7 +67,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = () => {
         type: "string",
         enum: ["自费", "医保", "公费"],
         enumNames: ["自费", "医保", "公费"],
-        default: "自费",
+        default: "医保",
       },
     },
   };
