@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 // 挂号信息接口
 export interface RegistrationInfo {
   patientName: string; // 就诊人姓名
@@ -69,14 +71,17 @@ export const STORAGE_KEYS = {
   USER_SETTINGS: 'registration_generator_settings'
 } as const;
 
-// 默认挂号信息
-export const DEFAULT_REGISTRATION_INFO: RegistrationInfo = {
+// 当天日期（YYYY-MM-DD，与 form-render datePicker 产出格式一致），每次调用取实时"今天"
+export const getTodayDate = () => dayjs().format('YYYY-MM-DD');
+
+// 默认挂号信息（函数形式：每次调用取当天日期，避免模块级常量跨天过期）
+export const getDefaultRegistrationInfo = (): RegistrationInfo => ({
   patientName: '张三',
   idNumber: '130****13',
-  appointmentDate: '2025年09月17日 周三',
+  appointmentDate: getTodayDate(), // 挂号时间默认是当天
   appointmentTime: ['09:30', '10:00'],
   hospital: '北京大学人民医院',
   department: '感染科门诊',
   idType: '居民身份证',
   registrationType: '自费'
-};
+});

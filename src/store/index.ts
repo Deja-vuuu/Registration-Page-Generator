@@ -5,7 +5,8 @@ import {
   PageStyle,
   UserSettings,
   STORAGE_KEYS,
-  DEFAULT_REGISTRATION_INFO
+  getDefaultRegistrationInfo,
+  getTodayDate
 } from '../types';
 
 // 工具函数
@@ -59,7 +60,7 @@ interface AppState {
 
 const useAppStore = create<AppState>((set, get) => ({
   // 初始状态
-  registrationInfo: DEFAULT_REGISTRATION_INFO,
+  registrationInfo: getDefaultRegistrationInfo(),
   // 直接写死页面样式
   pageStyle: {
     primaryColor: '#4A90E2',
@@ -111,7 +112,7 @@ const useAppStore = create<AppState>((set, get) => ({
 
   resetToDefault: () => {
     set({
-      registrationInfo: DEFAULT_REGISTRATION_INFO,
+      registrationInfo: getDefaultRegistrationInfo(),
       // 直接写死页面样式
       pageStyle: {
         primaryColor: '#4A90E2',
@@ -164,7 +165,12 @@ const useAppStore = create<AppState>((set, get) => ({
 
     if (savedData) {
       set({
-        registrationInfo: savedData.registrationInfo || DEFAULT_REGISTRATION_INFO,
+        // 恢复缓存的其他输入，但挂号时间始终默认为当天（不恢复缓存中的旧日期）
+        registrationInfo: {
+          ...getDefaultRegistrationInfo(),
+          ...(savedData.registrationInfo || {}),
+          appointmentDate: getTodayDate(),
+        },
         pageStyle: savedData.pageStyle || {
           // 直接写死页面样式
           primaryColor: '#4A90E2',

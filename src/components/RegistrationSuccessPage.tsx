@@ -10,12 +10,12 @@ const RegistrationSuccessPage: React.FC = () => {
   const { registrationInfo } = useAppStore();
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // 处理日期和周几的函数
+  // 处理日期和周几的函数：统一渲染为「XXXX年XX月XX日 周X」
   const formatDateWithWeekday = (dateStr: string) => {
     // 如果日期已经包含周几信息，则直接返回
     if (dateStr.includes("周")) return dateStr;
 
-    // 尝试解析日期
+    // 尝试解析日期（兼容 YYYY-MM-DD 与 XXXX年XX月XX日 两种格式）
     const date = dayjs(
       dateStr.replace(/年|月|日/g, (match) => {
         if (match === "年") return "-";
@@ -24,7 +24,7 @@ const RegistrationSuccessPage: React.FC = () => {
       })
     );
 
-    // 如果解析成功，添加周几信息
+    // 如果解析成功，格式化为中文日期并添加周几信息
     if (date.isValid()) {
       const weekdayMap: Record<number, string> = {
         0: "日",
@@ -36,7 +36,10 @@ const RegistrationSuccessPage: React.FC = () => {
         6: "六",
       };
       const weekday = weekdayMap[date.day()];
-      return `${dateStr} 周${weekday}`;
+      return `${date.year()}年${String(date.month() + 1).padStart(
+        2,
+        "0"
+      )}月${String(date.date()).padStart(2, "0")}日 周${weekday}`;
     }
 
     // 如果解析失败，返回原始日期

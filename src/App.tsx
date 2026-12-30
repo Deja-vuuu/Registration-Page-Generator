@@ -7,7 +7,7 @@ import { snapdom } from "@zumer/snapdom";
 import { Button } from "antd";
 
 function App() {
-  const { loadFromStorage } = useAppStore();
+  const { loadFromStorage, saveToStorage } = useAppStore();
 
   // 初始化应用
   useEffect(() => {
@@ -22,6 +22,8 @@ function App() {
       format: "jpg",
       filename: `微信图片_${new Date().getTime()}`,
     });
+    // 每次导出完成后，缓存用户输入（saveToStorage 内部已容错，不会阻断导出）
+    saveToStorage();
   };
 
   return (
